@@ -123,7 +123,11 @@ export function TransactionTable({
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => deleteTransaction(t.id)}
+                        onClick={() => {
+                          if (confirm("Supprimer cette transaction ?")) {
+                            deleteTransaction(t.id)
+                          }
+                        }}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>

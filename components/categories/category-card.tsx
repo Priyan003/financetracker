@@ -29,7 +29,11 @@ export function CategoryCard({ category }: { category: Category }) {
         <Button
           variant="ghost"
           size="icon"
-          onClick={() => deleteCategory(category.id)}
+          onClick={() => {
+            if (confirm("Supprimer cette catégorie ? Les transactions associées seront désassignées.")) {
+              deleteCategory(category.id)
+            }
+          }}
         >
           <Trash2 className="h-4 w-4 text-destructive" />
         </Button>

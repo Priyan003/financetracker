@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { Logo } from "@/components/blocks/hero-section-9"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 import { Button } from "@/components/ui/button"
+import { signOutAction } from "@/lib/actions/auth"
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -17,11 +18,6 @@ const navItems = [
 
 export function Sidebar({ userName }: { userName: string | null | undefined }) {
   const pathname = usePathname()
-
-  async function handleSignOut() {
-    const { signOut } = await import("next-auth/react")
-    signOut({ callbackUrl: "/login" })
-  }
 
   return (
     <aside className="fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r bg-card">
@@ -51,14 +47,16 @@ export function Sidebar({ userName }: { userName: string | null | undefined }) {
           <span className="text-sm text-muted-foreground truncate max-w-[120px]">{userName ?? "Utilisateur"}</span>
           <ThemeToggle />
         </div>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="w-full justify-start gap-3 text-muted-foreground"
-          onClick={handleSignOut}>
-          <LogOut className="h-4 w-4" />
-          Déconnexion
-        </Button>
+        <form action={signOutAction}>
+          <Button
+            type="submit"
+            variant="ghost"
+            size="sm"
+            className="w-full justify-start gap-3 text-muted-foreground">
+            <LogOut className="h-4 w-4" />
+            Déconnexion
+          </Button>
+        </form>
       </div>
     </aside>
   )

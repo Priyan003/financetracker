@@ -2,9 +2,13 @@
 "use server"
 
 import { prisma } from "@/lib/prisma"
-import { signIn } from "@/lib/auth"
+import { signIn, signOut } from "@/lib/auth"
 import bcrypt from "bcryptjs"
 import { isRedirectError } from "next/dist/client/components/redirect-error"
+
+export async function signOutAction() {
+  await signOut({ redirectTo: "/login" })
+}
 
 export async function registerUser(formData: FormData) {
   const name = formData.get("name") as string

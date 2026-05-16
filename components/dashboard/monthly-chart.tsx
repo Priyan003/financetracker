@@ -22,17 +22,17 @@ export function MonthlyChart({ data }: { data: MonthData[] }) {
         <BarChart data={data} barGap={4} barCategoryGap="30%">
           <CartesianGrid
             strokeDasharray="3 3"
-            stroke="hsl(var(--border))"
+            stroke="var(--border)"
             vertical={false}
           />
           <XAxis
             dataKey="month"
-            tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+            tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
             axisLine={false}
             tickLine={false}
           />
           <YAxis
-            tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+            tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
             axisLine={false}
             tickLine={false}
             tickFormatter={(v) => `${v}€`}
@@ -43,12 +43,12 @@ export function MonthlyChart({ data }: { data: MonthData[] }) {
               name === "depenses" ? "Dépenses" : "Revenus",
             ]}
             contentStyle={{
-              backgroundColor: "hsl(var(--card))",
-              border: "1px solid hsl(var(--border))",
+              backgroundColor: "var(--card)",
+              border: "1px solid var(--border)",
               borderRadius: "8px",
-              color: "hsl(var(--foreground))",
+              color: "var(--foreground)",
             }}
-            labelStyle={{ color: "hsl(var(--muted-foreground))" }}
+            labelStyle={{ color: "var(--muted-foreground)" }}
           />
           <Bar dataKey="depenses" fill="#ef4444" radius={[4, 4, 0, 0]} opacity={0.85} />
           <Bar dataKey="revenus" fill="#9b99fe" radius={[4, 4, 0, 0]} opacity={0.85} />

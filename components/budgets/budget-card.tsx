@@ -30,7 +30,14 @@ export function BudgetCard({ budget }: { budget: BudgetWithSpending }) {
           </div>
           <span className="font-medium">{budget.category.name}</span>
         </div>
-        <Button variant="ghost" size="icon" onClick={() => deleteBudget(budget.id)}>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => {
+            if (confirm("Supprimer ce budget ?")) {
+              deleteBudget(budget.id)
+            }
+          }}>
           <Trash2 className="h-4 w-4 text-destructive" />
         </Button>
       </div>
@@ -49,7 +56,7 @@ export function BudgetCard({ budget }: { budget: BudgetWithSpending }) {
             className="h-full rounded-full transition-all"
             style={{
               width: `${percentage}%`,
-              backgroundColor: isOver ? "hsl(var(--destructive))" : "hsl(var(--primary))",
+              backgroundColor: isOver ? "var(--destructive)" : "var(--primary)",
             }}
           />
         </div>

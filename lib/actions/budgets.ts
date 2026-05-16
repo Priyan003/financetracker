@@ -4,10 +4,11 @@
 import { prisma } from "@/lib/prisma"
 import { auth } from "@/lib/auth"
 import { revalidatePath } from "next/cache"
+import { redirect } from "next/navigation"
 
 async function getUserId() {
   const session = await auth()
-  if (!session?.user?.id) throw new Error("Non authentifié")
+  if (!session?.user?.id) redirect("/login")
   return session.user.id
 }
 
@@ -47,6 +48,8 @@ export async function upsertBudget(data: {
   year: number
 }) {
   const userId = await getUserId()
+  const cat = await prisma.category.findFirst({ where: { id: data.categoryId, userId }, select: { id: true } })
+  if (!cat) return { error: "Catégorie introuvable" }
   await prisma.budget.upsert({
     where: {
       userId_categoryId_month_year: {
