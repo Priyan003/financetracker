@@ -128,9 +128,11 @@ export const HeroSection = () => {
                     </li>
                   ))}
                 </ul>
-                <LiquidButton asChild size="lg" className="w-full mt-4 rounded-md">
-                  <Link href="/register">Commencer gratuitement</Link>
-                </LiquidButton>
+                <div className="mt-6 flex justify-center">
+                  <LiquidButton asChild size="xl">
+                    <Link href="/register">Commencer gratuitement</Link>
+                  </LiquidButton>
+                </div>
               </div>
             </div>
           </div>
