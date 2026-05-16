@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 
 const menuItems = [
-  { name: "Fonctionnalités", href: "#" },
-  { name: "Tarifs", href: "#" },
-  { name: "À propos", href: "#" },
+  { name: "Fonctionnalités", href: "#fonctionnalites" },
+  { name: "Tarifs", href: "#tarifs" },
+  { name: "À propos", href: "#a-propos" },
 ]
 
 export const HeroSection = () => {
@@ -85,7 +85,8 @@ export const HeroSection = () => {
           </div>
         </section>
 
-        <section className="bg-background relative z-10 py-16">
+        {/* Fonctionnalités */}
+        <section id="fonctionnalites" className="bg-background relative z-10 py-16 scroll-mt-20">
           <div className="m-auto max-w-5xl px-6">
             <h2 className="text-center text-lg font-medium">Tout ce dont vous avez besoin pour vos finances</h2>
             <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-3">
@@ -100,6 +101,52 @@ export const HeroSection = () => {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Tarifs */}
+        <section id="tarifs" className="py-16 scroll-mt-20">
+          <div className="m-auto max-w-5xl px-6">
+            <h2 className="text-center text-lg font-medium mb-4">Tarifs</h2>
+            <p className="text-center text-muted-foreground mb-12">Simple et transparent — un seul plan pour tout.</p>
+            <div className="mx-auto max-w-sm">
+              <div className="rounded-xl border bg-card p-8 text-center space-y-4">
+                <p className="text-4xl font-bold">Gratuit</p>
+                <p className="text-muted-foreground">Pour toujours</p>
+                <ul className="space-y-2 text-sm text-left mt-6">
+                  {[
+                    "Transactions illimitées",
+                    "Catégories personnalisées",
+                    "Budgets mensuels",
+                    "Graphiques et statistiques",
+                    "Thème clair / sombre",
+                  ].map((feat) => (
+                    <li key={feat} className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+                <Button asChild size="sm" className="w-full mt-4">
+                  <Link href="/register"><span>Commencer gratuitement</span></Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* À propos */}
+        <section id="a-propos" className="bg-background py-16 scroll-mt-20">
+          <div className="m-auto max-w-5xl px-6 text-center space-y-4">
+            <h2 className="text-lg font-medium">À propos</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Finance Tracker est une application open-source de gestion de finances personnelles.
+              Construite avec Next.js, Prisma et SQLite — légère, rapide et privée.
+              Vos données restent sur votre serveur.
+            </p>
+            <Button asChild variant="outline" size="sm">
+              <Link href="/register"><span>Créer un compte</span></Link>
+            </Button>
           </div>
         </section>
       </main>
