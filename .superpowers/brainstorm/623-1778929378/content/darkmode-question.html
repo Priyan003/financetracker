@@ -1,0 +1,32 @@
+<h2>Mode sombre — dark mode ?</h2>
+<p class="subtitle">Le composant hero fourni supporte déjà dark:bg-* — faut-il l'activer partout ?</p>
+
+<div class="options">
+
+  <div class="option" data-choice="dark-toggle" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Oui — bouton de bascule clair / sombre</h3>
+      <p>Un toggle dans la sidebar ou le header pour switcher entre les deux thèmes. Préférence sauvegardée dans localStorage. <strong>(Recommandé)</strong></p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="dark-only" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Mode sombre uniquement</h3>
+      <p>L'app est toujours en dark. Plus cohérent visuellement, moins de code CSS à gérer.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="light-only" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Mode clair uniquement</h3>
+      <p>L'app est toujours en light. Simple, propre, fidèle au hero section en version claire.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:16px;">Cliquez votre choix, puis répondez dans le terminal.</p>

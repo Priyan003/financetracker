@@ -21,7 +21,19 @@ export async function registerUser(formData: FormData) {
   if (existing) return { error: "Cet email est déjà utilisé" }
 
   const hashed = await bcrypt.hash(password, 12)
-  await prisma.user.create({ data: { name: name || null, email, password: hashed } })
+  const newUser = await prisma.user.create({ data: { name: name || null, email, password: hashed } })
+
+  await prisma.category.createMany({
+    data: [
+      { name: "Alimentation", icon: "ShoppingCart", color: "#10b981", userId: newUser.id },
+      { name: "Transport",    icon: "Car",          color: "#3b82f6", userId: newUser.id },
+      { name: "Logement",    icon: "Home",          color: "#f59e0b", userId: newUser.id },
+      { name: "Salaire",     icon: "Briefcase",     color: "#9b99fe", userId: newUser.id },
+      { name: "Loisirs",     icon: "Gamepad2",      color: "#8b5cf6", userId: newUser.id },
+      { name: "Santé",       icon: "Heart",         color: "#ef4444", userId: newUser.id },
+      { name: "Restaurants", icon: "Utensils",      color: "#2bc8b7", userId: newUser.id },
+    ],
+  })
 
   try {
     await signIn("credentials", { email, password, redirectTo: "/dashboard" })

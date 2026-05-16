@@ -1,0 +1,24 @@
+<h2>Authentification — qui accède à l'application ?</h2>
+<p class="subtitle">Ce choix impacte l'architecture et la complexité du projet</p>
+
+<div class="options">
+
+  <div class="option" data-choice="no-auth" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Application solo — pas d'authentification</h3>
+      <p>Une seule base de données, pas de login. On lance l'app localement et c'est tout. Plus simple, plus rapide à construire. <strong>(Recommandé)</strong></p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="auth" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Multi-utilisateurs — avec login / register</h3>
+      <p>Chaque utilisateur a ses propres données. Nécessite un système de session, middleware d'auth, et des relations user → transactions dans la DB.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:16px;">Cliquez votre choix, puis répondez dans le terminal.</p>

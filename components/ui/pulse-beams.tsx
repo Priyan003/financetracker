@@ -111,12 +111,12 @@ const SVGs = ({ beams, width, height, baseColor, accentColor, gradientColors }: 
           <path
             d={beam.path}
             stroke={baseColor}
-            strokeWidth="1"
+            strokeWidth="1.5"
           />
           <path
             d={beam.path}
             stroke={`url(#grad${index})`}
-            strokeWidth="2"
+            strokeWidth="3"
             strokeLinecap="round"
           />
           {beam.connectionPoints?.map((point, pointIndex) => (

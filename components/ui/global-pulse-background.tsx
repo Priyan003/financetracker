@@ -89,7 +89,7 @@ const gradientColors = { start: "#18CCFC", middle: "#6344F5", end: "#AE48FF" };
 
 export function GlobalPulseBackground() {
   return (
-    <div className="fixed inset-0 -z-10 pointer-events-none opacity-[0.18] dark:opacity-[0.12]">
+    <div className="fixed inset-0 -z-10 pointer-events-none opacity-50 dark:opacity-40">
       <PulseBeams
         beams={beams}
         gradientColors={gradientColors}
