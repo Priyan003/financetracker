@@ -13,17 +13,25 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email as string },
-        })
-        if (!user) return null
-        const valid = await bcrypt.compare(
-          credentials.password as string,
-          user.password
-        )
-        if (!valid) return null
-        return { id: user.id, name: user.name, email: user.email }
+        try {
+          if (!credentials?.email || !credentials?.password) return null
+
+          const user = await prisma.user.findUnique({
+            where: { email: credentials.email as string },
+          })
+
+          // Always run bcrypt.compare to prevent timing attacks
+          const valid = await bcrypt.compare(
+            credentials.password as string,
+            user?.password ?? "$2a$12$invalidhashfornonexistentuser00000000000000000000"
+          )
+
+          if (!valid || !user) return null
+          return { id: user.id, name: user.name, email: user.email }
+        } catch (error) {
+          console.error("Auth authorize error:", error)
+          return null
+        }
       },
     }),
   ],
