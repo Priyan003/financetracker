@@ -5,6 +5,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { LiquidButton } from "@/components/ui/liquid-glass-button"
 import { Menu, X } from "lucide-react"
 
 const menuItems = [
@@ -76,11 +77,11 @@ export const HeroSection = () => {
               <p className="mx-auto my-8 max-w-2xl text-xl text-muted-foreground">
                 Suivez vos dépenses, définissez des budgets et visualisez vos habitudes financières — tout au même endroit.
               </p>
-              <Button asChild size="lg">
+              <LiquidButton asChild size="xl">
                 <Link href="/register">
-                  <span>Commencer gratuitement</span>
+                  Commencer gratuitement
                 </Link>
-              </Button>
+              </LiquidButton>
             </div>
           </div>
         </section>
@@ -127,9 +128,9 @@ export const HeroSection = () => {
                     </li>
                   ))}
                 </ul>
-                <Button asChild size="sm" className="w-full mt-4">
-                  <Link href="/register"><span>Commencer gratuitement</span></Link>
-                </Button>
+                <LiquidButton asChild size="lg" className="w-full mt-4 rounded-md">
+                  <Link href="/register">Commencer gratuitement</Link>
+                </LiquidButton>
               </div>
             </div>
           </div>
@@ -144,9 +145,9 @@ export const HeroSection = () => {
               Construite avec Next.js, Prisma et SQLite — légère, rapide et privée.
               Vos données restent sur votre serveur.
             </p>
-            <Button asChild variant="outline" size="sm">
-              <Link href="/register"><span>Créer un compte</span></Link>
-            </Button>
+            <LiquidButton asChild size="lg">
+              <Link href="/register">Créer un compte</Link>
+            </LiquidButton>
           </div>
         </section>
       </main>
