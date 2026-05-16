@@ -7,7 +7,7 @@ import bcrypt from "bcryptjs"
 import { isRedirectError } from "next/dist/client/components/redirect-error"
 
 export async function signOutAction() {
-  await signOut({ redirectTo: "/login" })
+  await signOut({ redirectTo: "/" })
 }
 
 export async function registerUser(formData: FormData) {
