@@ -6,6 +6,11 @@ datasource db {
   provider = "sqlite"
 }
 
+enum TransactionType {
+  income
+  expense
+}
+
 model User {
   id           String        @id @default(cuid())
   name         String?
@@ -31,7 +36,7 @@ model Category {
 model Transaction {
   id          String    @id @default(cuid())
   amount      Float
-  type        String
+  type        TransactionType
   description String
   date        DateTime  @default(now())
   userId      String
